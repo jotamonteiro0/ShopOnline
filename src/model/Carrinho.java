@@ -5,7 +5,9 @@ import java.util.Collections;
 import java.util.List;
 
 public class Carrinho {
+    //Organiza toda a lista de compras
     private List<ItemCarrinho> itens;
+    //Armazena o cupom que vai ser aplicado na compra
     private Cupom cupomAplicado;
 
     public Carrinho() {
@@ -14,11 +16,13 @@ public class Carrinho {
 
     public void adicionarItem(Produto produto, int quantidade) {
         for (ItemCarrinho item : itens) {
+            //Se o item já estiver no carrinho, acrescenta a quantidade desejada
             if (item.getProduto().getId().equals(produto.getId())) {
                 item.setQuantidade(item.getQuantidade() + quantidade);
                 return;
             }
         }
+        //Se não estiver, insere o produto novo no carrinho
         itens.add(new ItemCarrinho(produto, quantidade));
     }
 
@@ -26,19 +30,24 @@ public class Carrinho {
         return itens.removeIf(item -> item.getProduto().getId().equals(produtoId));
     }
 
+    //Remove uma quantidade desejada do item do carrinho
     public boolean removerQuantidadeItem(String produtoId, int quantidadeParaRemover) {
         if (produtoId == null || quantidadeParaRemover <= 0) {
             return false;
         }
         for (int i = 0; i < itens.size(); i++) {
             ItemCarrinho item = itens.get(i);
+            //Verifica qual o item no carrinho que é para remover
             if (item.getProduto().getId().equalsIgnoreCase(produtoId.trim())) {
+                //Impede a remoção de um valor maior do que está no carrinho
                 if (quantidadeParaRemover > item.getQuantidade()) {
                     return false;
                 }
+                //Se for tudo que está no carrinho, remove o item da lista
                 if (quantidadeParaRemover == item.getQuantidade()) {
                     itens.remove(i);
                 } else {
+                    //Caso seja somente uma parcela, retira a quantidade desejada
                     item.setQuantidade(item.getQuantidade() - quantidadeParaRemover);
                 }
                 return true;
@@ -70,6 +79,7 @@ public class Carrinho {
         }
         double desconto = 0;
         for (ItemCarrinho item : itens) {
+            //Calcula desconto VIP para os produtos marcados com Promoção VIP
             if (item.getProduto().isPromocaoVip()) {
                 desconto += cliente.calcularDescontoVip(item.getProduto()) * item.getQuantidade();
             }
