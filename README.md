@@ -4,6 +4,17 @@ Sistema de loja virtual em Java, com interface de console, produtos, clientes co
 
 iCEV - Engenharia de Software, 2º período. Disciplina: Programação Orientada a Objetos. Professor: Samuel Oliveira.
 
+## Minha contribuição (João Guilherme Monteiro)
+
+Projeto desenvolvido em equipe. Fiquei responsável pelo módulo de **produtos e estoque**
+e pela estrutura inicial do projeto:
+
+- Estrutura inicial do repositório, scripts `run.sh`/`run.bat` e relatórios técnicos.
+- `Produto`, `ProdutoRepository` e a interface genérica `Repositorio`.
+- `EstoqueService`: cadastro sem ID duplicado, baixa, reposição e alerta de estoque baixo.
+- `Entrada` (leitura validada do console), `MenuPrincipal` e `MenuProdutos`.
+- `VerificacaoModuloJoao`: oito verificações do módulo de estoque.
+
 ## Executar
 
 É necessário um **JDK 17 ou superior**, com `java` e `javac` disponíveis no terminal. O programa usa somente a biblioteca padrão do Java. Execute os comandos na raiz do projeto.
